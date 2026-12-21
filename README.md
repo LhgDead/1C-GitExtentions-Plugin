@@ -2,10 +2,10 @@
 
 Plugin for Git Extensions that helps export and import 1C file infobase configuration files with `ibcmd`.
 
-The plugin adds `1C tools` to Git Extensions and opens a two-tab operation window:
+The plugin adds `1C tools` (Инструменты 1С) to Git Extensions and opens a two-tab operation window:
 
-- `Import`
-- `Export`
+- `Import` (Загрузка)
+- `Export` (Выгрузка)
 
 ## Features
 
@@ -28,6 +28,13 @@ The plugin adds `1C tools` to Git Extensions and opens a two-tab operation windo
 - File infobases registered in the 1C launcher.
 
 ## Plugin Settings
+
+Under **Plugins → 1C tools / Инструменты 1С**, choose **Язык / Language**.
+The default **Системный / System** follows the Windows display language. Regional variants
+such as en-GB use their base language. Unsupported languages fall back to Russian.
+Choose **Русский** or **English** to override Windows for all repositories. Save and reopen
+the plugin. Git Extensions may retain the old menu label until it restarts.
+Git and 1C output stays in the language of those applications.
 
 Open Git Extensions plugin settings and configure:
 
@@ -73,11 +80,21 @@ The plugin stores per-user data in:
 
 Stored data:
 
+- language preference (`language.txt`, with `system`, `ru`, or `en`);
 - last user name for each infobase;
 - last selected infobase for each branch;
 - repository infobase group filter.
 
 Passwords are not stored.
+
+## Adding a translation
+
+Copy `src/GitExtensions.OneC.Ibcmd/Resources/Strings_en.resx` to `Strings_<code>.resx`,
+using the two-letter language code. Translate the values, preserving all keys and
+format placeholders such as `{0}`. Add the code and native language name to
+`Localization.Languages` in `Localization.cs`. Both build methods embed the string
+resources in the plugin DLL. Check both tabs with and without infobases at the
+minimum window width, and check the result window with the new language selected.
 
 ## Build
 
