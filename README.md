@@ -122,6 +122,24 @@ The output assembly is created here:
 artifacts\Debug\GitExtensions.OneC.Ibcmd.dll
 ```
 
+## Localization tests
+
+Run the following from the repository root in PowerShell 7 on Windows. Use a
+PowerShell runtime compatible with the .NET version of Git Extensions and
+adjust the installation path as needed.
+
+```powershell
+$env:GITEXTENSIONS_PATH = 'C:\Program Files\GitExtensions'
+.\build-plugin.ps1
+.\tools\Test-Localization.ps1
+```
+
+For an existing build, pass `-PluginAssembly` with the path to the plugin DLL.
+The tests check language selection and fallback, translated keys and placeholders,
+both tabs at minimum width with and without infobases, and success and error messages.
+They compare the commands generated for each language without running them.
+The tests use temporary preferences and sample data. No 1C installation is required.
+
 ## Install
 
 Download the ready-to-install ZIP from Releases, extract all files, close Git Extensions,
